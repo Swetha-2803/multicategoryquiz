@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechQuiz Pro - Freshers Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="theme-toggle-btn">☀️ Light Mode</button>
+
+    <div class="app-container">
+        
+        <!-- Login/Register Screen -->
+        <section id="login-screen" class="screen active">
+            <div class="glass-card" style="max-width: 450px; margin: 0 auto;">
+                <h1>Welcome to <span>TechQuiz</span></h1>
+                <p id="auth-subtitle">Register or Login to start studying</p>
+                <div class="input-group" style="display: flex; flex-direction: column; gap: 15px; align-items: center;">
+                    <input type="text" id="username" placeholder="Username" autocomplete="off">
+                    <input type="email" id="email" placeholder="Email Address (Required for new users)" autocomplete="off">
+                    <input type="password" id="password" placeholder="Password">
+                </div>
+                <button id="auth-btn" class="btn primary-btn" style="width: 100%;">Enter</button>
+            </div>
+        </section>
+
+        <!-- Dashboard Screen -->
+        <section id="dashboard-screen" class="screen hidden">
+            <div class="glass-card dashboard-card-large">
+                <div class="dashboard-header">
+                    <h2>LMS Dashboard</h2>
+                    <button id="logout-btn" class="btn small-btn outline-btn">Logout</button>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <!-- Left Column: Profile -->
+                    <div class="profile-sidebar">
+                        <div class="avatar-container">
+                            <div class="avatar">👨‍💻</div>
+                        </div>
+                        <h3 id="dash-name" class="profile-name">User Name</h3>
+                        <p id="dash-email" class="profile-email">user@example.com</p>
+                        
+                        <div class="rank-badge">
+                            <span id="dash-rank-icon">🌱</span> <span id="dash-rank-title">Fresher</span>
+                        </div>
+                        
+                        <div class="total-coins-box">
+                            <h4>Total Coins</h4>
+                            <div class="coin-value" id="dash-coins">0</div>
+                        </div>
+
+                        <div class="action-buttons-vertical">
+                            <button id="start-quiz-btn" class="btn primary-btn">Start Assessment</button>
+                            <button id="view-leaderboard-btn" class="btn secondary-btn">Global Leaderboard</button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Analytics -->
+                    <div class="analytics-main">
+                        <div class="stats-row">
+                            <div class="stat-box-pro">
+                                <div class="stat-icon">🎯</div>
+                                <div class="stat-details">
+                                    <h4>Accuracy</h4>
+                                    <div class="stat-value" id="dash-accuracy">0%</div>
+                                </div>
+                            </div>
+                            <div class="stat-box-pro">
+                                <div class="stat-icon">📚</div>
+                                <div class="stat-details">
+                                    <h4>Quizzes Taken</h4>
+                                    <div class="stat-value" id="dash-quizzes-taken">0</div>
+                                </div>
+                            </div>
+                            <div class="stat-box-pro">
+                                <div class="stat-icon">📈</div>
+                                <div class="stat-details">
+                                    <h4>Trend</h4>
+                                    <div class="stat-value" id="dash-trend" style="font-size:1.8rem">--</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="recent-activity-pro">
+                            <h3>Recent Assessment History</h3>
+                            <div class="table-header">
+                                <span>Date</span>
+                                <span>Domain</span>
+                                <span>Score</span>
+                                <span>Coins</span>
+                            </div>
+                            <div id="activity-list" class="activity-list-pro">
+                                <!-- Activity items injected here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leaderboard Screen -->
+        <section id="leaderboard-screen" class="screen hidden">
+            <div class="glass-card leaderboard-card">
+                <h2>Top Performers 🏆</h2>
+                <p>Compete with other freshers!</p>
+                
+                <div class="leaderboard-container">
+                    <div class="leaderboard-header">
+                        <span>Rank</span>
+                        <span>Name</span>
+                        <span>Coins</span>
+                    </div>
+                    <div id="leaderboard-list">
+                        <!-- Leaderboard items injected here -->
+                    </div>
+                </div>
+                
+                <button id="back-to-dash-btn-1" class="btn primary-btn" style="margin-top:20px;">Back to Dashboard</button>
+            </div>
+        </section>
+
+        <!-- Domain Screen -->
+        <section id="domain-screen" class="screen hidden">
+            <div class="glass-card domain-card-large">
+                <h2>Select Assessment Domain</h2>
+                
+                <div class="domain-grid-pro">
+                    <div class="domain-card" id="tech-domain-btn">
+                        <div class="domain-icon">💻</div>
+                        <h3>Technology</h3>
+                        <p>Core IT, Cloud, AI</p>
+                    </div>
+                    <div class="domain-card" id="industry-domain-btn">
+                        <div class="domain-icon">🏢</div>
+                        <h3>IT Industries</h3>
+                        <p>Company Questions</p>
+                    </div>
+                    <div class="domain-card" id="aptitude-domain-btn">
+                        <div class="domain-icon">🧠</div>
+                        <h3>Aptitude</h3>
+                        <p>Quants & Reasoning</p>
+                    </div>
+                    <div class="domain-card" id="verbal-domain-btn">
+                        <div class="domain-icon">🗣️</div>
+                        <h3>Verbal Ability</h3>
+                        <p>English & Grammar</p>
+                    </div>
+                    <div class="domain-card" id="hr-domain-btn">
+                        <div class="domain-icon">🤝</div>
+                        <h3>HR & Behavior</h3>
+                        <p>Interview Prep</p>
+                    </div>
+                </div>
+                
+                <button id="back-to-dash-btn-2" class="btn outline-btn" style="margin-top:30px;">Cancel</button>
+            </div>
+        </section>
+
+        <!-- Category Screen -->
+        <section id="category-screen" class="screen hidden">
+            <div class="glass-card">
+                <h2>Select a Specific Category</h2>
+                <div class="categories" id="categories-container">
+                    <!-- Categories injected here -->
+                </div>
+                <button id="back-to-domains-btn" class="btn outline-btn" style="margin-top:30px;">Back to Domains</button>
+            </div>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen hidden">
+            <div class="glass-card quiz-card">
+                <div class="quiz-header">
+                    <span class="category-badge" id="current-category">HTML</span>
+                    <div class="coins-badge">🪙 <span id="quiz-current-coins">0</span></div>
+                    <div class="timer-container">
+                        <div class="timer-circle">
+                            <span id="time-left">15</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                
+                <div class="question-container">
+                    <h3 id="question-text">Question goes here?</h3>
+                    <div class="options-container" id="options-container">
+                        <!-- Options injected here -->
+                    </div>
+                </div>
+
+                <div class="quiz-footer">
+                    <span id="question-counter">Question 1 of 10</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="screen hidden">
+            <div class="glass-card results-card">
+                <h2>Quiz Completed!</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h3>Score</h3>
+                        <div class="stat-value score-value">
+                            <span id="final-score">0</span> / <span id="total-questions">10</span>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Coins Earned</h3>
+                        <div class="stat-value coin-value" id="coins-earned">+0</div>
+                    </div>
+                </div>
+                
+                <div class="detailed-results">
+                    <h3>Detailed Breakdown</h3>
+                    <div id="results-container">
+                        <!-- Result items injected here -->
+                    </div>
+                </div>
+                
+                <button id="back-to-dash-btn-3" class="btn primary-btn">Go to Dashboard</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
